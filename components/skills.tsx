@@ -5,12 +5,22 @@ import SectionHeading from "./section-heading";
 import { motion } from "framer-motion";
 import { categorizedSkills } from "@/lib/data";
 
-const fadeInAnimationVariants = {
-  initial: { opacity: 0, y: 50 },
-  animate: (index: number) => ({
+const containerVariants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.08 } },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 40 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.45 } },
+};
+
+const pillVariants = {
+  hidden: { opacity: 0, scale: 0.8 },
+  show: (i: number) => ({
     opacity: 1,
-    y: 0,
-    transition: { delay: 0.05 * index },
+    scale: 1,
+    transition: { delay: i * 0.04, duration: 0.3 },
   }),
 };
 
@@ -25,36 +35,42 @@ const Skills = () => {
     >
       <SectionHeading>My Skills</SectionHeading>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
-        {Object.entries(categorizedSkills).map(
-          ([category, { icon, skills }]) => (
-            <div
-              key={category}
-              className="bg-gray-100 dark:bg-white/10 rounded-xl p-6 shadow-lg"
-            >
-              <h4 className="text-xl font-semibold mb-4 flex items-center gap-2">
-                <span className="text-2xl">{icon}</span> {category}
-              </h4>
-              <ul className="flex flex-wrap gap-2">
-                {skills.map((skill, index) => (
-                  <motion.li
-                    key={skill.name}
-                    className="bg-white dark:bg-gray-800 text-gray-800 dark:text-white px-3 py-2 rounded-xl flex items-center gap-2 text-sm"
-                    variants={fadeInAnimationVariants}
-                    initial="initial"
-                    whileInView="animate"
-                    viewport={{ once: true }}
-                    custom={index}
-                  >
-                    <span className="text-lg">{skill.icon}</span>
-                    <span>{skill.name}</span>
-                  </motion.li>
-                ))}
-              </ul>
-            </div>
-          )
-        )}
-      </div>
+      <motion.div
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-4"
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true }}
+      >
+        {Object.entries(categorizedSkills).map(([category, { icon, skills }]) => (
+          <motion.div
+            key={category}
+            className="glass-card p-6"
+            variants={cardVariants}
+          >
+            {/* Category header */}
+            <h4 className="text-base font-bold mb-4 flex items-center gap-2 text-gray-800 dark:text-gray-100">
+              <span className="text-2xl">{icon}</span>
+              <span className="gradient-text">{category}</span>
+            </h4>
+
+            {/* Skill pills */}
+            <ul className="flex flex-wrap gap-2">
+              {skills.map((skill, index) => (
+                <motion.li
+                  key={skill.name}
+                  className="skill-pill text-gray-700 dark:text-gray-200"
+                  variants={pillVariants}
+                  custom={index}
+                >
+                  <span className="text-base">{skill.icon}</span>
+                  <span className="font-medium text-xs">{skill.name}</span>
+                </motion.li>
+              ))}
+            </ul>
+          </motion.div>
+        ))}
+      </motion.div>
     </section>
   );
 };

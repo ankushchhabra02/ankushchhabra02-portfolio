@@ -12,41 +12,43 @@ import { useActiveSectionContext } from "@/context/active-section-context";
 const Intro = () => {
   const { ref } = useSectionInView("Home", 0.5);
   const { setActiveSection, setTimeOfLastClick } = useActiveSectionContext();
+
   return (
     <section
       ref={ref}
       id="home"
       className="mb-28 pt-8 max-w-[70rem] text-center sm:mb-0 scroll-mt-[100rem]"
     >
+      {/* Profile picture with gradient ring */}
       <div className="flex items-center justify-center">
         <div className="relative">
           <motion.div
             initial={{ opacity: 0, scale: 0 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{
-              type: "tween",
-              duration: 0.2,
-            }}
+            transition={{ type: "tween", duration: 0.3 }}
           >
-            <Image
-              src="/profile.jpeg"
-              alt="Progile Picture"
-              width="192"
-              height="192"
-              quality="95"
-              priority={true}
-              className="h-24 w-24 rounded-full object-cover border-[0.35rem] border-white shadow-xl"
-            />
+            <div className="profile-ring">
+              <Image
+                src="/profile.jpeg"
+                alt="Ankush Chhabra – Profile Picture"
+                width={192}
+                height={192}
+                quality={95}
+                priority={true}
+                className="h-28 w-28 rounded-full object-cover"
+              />
+            </div>
           </motion.div>
 
+          {/* Wave emoji badge */}
           <motion.span
-            className="absolute bottom-0 right-0 text-4xl"
+            className="absolute bottom-1 right-1 text-3xl"
             initial={{ opacity: 0, scale: 0 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{
               type: "spring",
               stiffness: 125,
-              delay: 0.1,
+              delay: 0.2,
               duration: 0.7,
             }}
           >
@@ -54,63 +56,83 @@ const Intro = () => {
           </motion.span>
         </div>
       </div>
+
+      {/* Headline */}
       <motion.h1
-        className="mb-10 mt-4 px-4 text-2xl font-medium !leading-[1.5] sm:text-4xl"
-        initial={{ opacity: 0, y: 100 }}
+        className="mb-4 mt-6 px-4 text-2xl font-bold !leading-[1.4] sm:text-5xl tracking-tight"
+        initial={{ opacity: 0, y: 60 }}
         animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
       >
-        <span className="font-bold">Hello, I'm Ankush Chhabra.</span> I'm a{" "}
-        <span className="font-bold">full-stack developer </span>
-        skilled in the <span className="font-bold">MERN stack</span> —{" "}
-        <span className="italic">
-          MongoDB, Express.js,{" "}
-          <span className="underline">React (Next.js)</span>, and Node.js
-        </span>
-        . I enjoy building <span className="italic">fast, scalable</span>, and{" "}
-        <span className="italic">user-friendly web applications</span>.
+        Hi, I'm{" "}
+        <span className="gradient-text">Ankush Chhabra</span>.
       </motion.h1>
 
-      <motion.div
-        className="flex flex-col sm:flex-row items-center justify-center gap-2 px-4 text-lg font-medium"
-        initial={{ opacity: 0, y: 100 }}
+      {/* Sub-headline */}
+      <motion.p
+        className="mb-10 px-4 text-base sm:text-lg text-gray-600 dark:text-gray-400 max-w-[42rem] mx-auto leading-relaxed"
+        initial={{ opacity: 0, y: 60 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{
-          delay: 0.1,
-        }}
+        transition={{ duration: 0.5, delay: 0.08 }}
       >
+        A{" "}
+        <span className="font-semibold text-gray-900 dark:text-white">
+          Full-Stack Developer
+        </span>{" "}
+        specialising in the{" "}
+        <span className="font-semibold text-gray-900 dark:text-white">
+          MERN stack
+        </span>{" "}
+        — building{" "}
+        <span className="italic">fast, scalable, and user-friendly</span> web
+        applications.
+      </motion.p>
+
+      {/* CTA buttons */}
+      <motion.div
+        className="flex flex-col sm:flex-row items-center justify-center gap-3 px-4 text-base font-semibold"
+        initial={{ opacity: 0, y: 60 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.15 }}
+      >
+        {/* Primary CTA */}
         <Link
           href="#contact"
-          className="group bg-gray-900 text-white px-10 py-4 flex items-center gap-2 rounded-full outline-none focus:scale-110 hover:scale-110 hover:bg-gray-950 active:scale-105 transition"
+          className="btn-primary group px-8 py-3.5 flex items-center gap-2 rounded-full outline-none"
           onClick={() => {
             setActiveSection("Contact");
             setTimeOfLastClick(Date.now());
           }}
         >
-          Contact me here{" "}
-          <BsArrowRight className="opacity-70 group-hover:translate-x-1 transition" />
+          Contact me
+          <BsArrowRight className="group-hover:translate-x-1.5 transition-transform" />
         </Link>
 
+        {/* Resume download */}
         <a
-          className="group bg-white px-10 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-110 hover:scale-110 active:scale-105 transition cursor-pointer borderBlack dark:bg-white/10"
+          className="btn-secondary group px-8 py-3.5 flex items-center gap-2 rounded-full outline-none text-gray-800 dark:text-white cursor-pointer"
           href="/Resume.pdf"
           download
         >
-          Download Resume{" "}
-          <HiDownload className="opacity-60 group-hover:translate-y-1 transition" />
+          Download CV
+          <HiDownload className="group-hover:translate-y-1 transition-transform opacity-70" />
         </a>
 
+        {/* Social icon buttons */}
         <a
-          className="bg-white p-4 text-gray-700 hover:text-gray-950 flex items-center gap-2 rounded-full focus:scale-[1.15] hover:scale-[1.15] active:scale-105 transition cursor-pointer borderBlack dark:bg-white/10 dark:text-white/60"
+          className="icon-btn text-[1.2rem] cursor-pointer"
           href="https://www.linkedin.com/in/ankushchhabra02"
           target="_blank"
+          aria-label="LinkedIn"
         >
           <BsLinkedin />
         </a>
 
         <a
-          className="bg-white p-4 text-gray-700 flex items-center gap-2 text-[1.35rem] rounded-full focus:scale-[1.15] hover:scale-[1.15] hover:text-gray-950 active:scale-105 transition cursor-pointer borderBlack dark:bg-white/10 dark:text-white/60"
+          className="icon-btn text-[1.35rem] cursor-pointer"
           href="https://github.com/ankushchhabra02"
           target="_blank"
+          aria-label="GitHub"
         >
           <FaGithubSquare />
         </a>

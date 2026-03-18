@@ -1,14 +1,298 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-html {
+/* ──────────────────────────────────────────────
+   Design Tokens
+────────────────────────────────────────────── */
+:root {
+  /* Brand palette */
+  --accent-from: #6366f1;
+  /* indigo-500 */
+  --accent-to: #a855f7;
+  /* purple-500 */
+  --accent-mid: #818cf8;
+  /* indigo-400 */
+
+  /* Background blobs */
+  --blob-pink: #fbe2e3;
+  --blob-purple: #dbd7fb;
+
+  /* UI surface */
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --glass-shadow: rgba(99, 102, 241, 0.08);
+
+  /* Nav */
+  --nav-bg: rgba(255, 255, 255, 0.82);
+  --nav-border: rgba(255, 255, 255, 0.45);
+
+  /* Line */
   --line-color: #e5e7eb;
 }
 
 html.dark {
+  --blob-pink: #946263;
+  --blob-purple: #676394;
+
+  --glass-bg: rgba(17, 24, 39, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: rgba(99, 102, 241, 0.12);
+
+  --nav-bg: rgba(3, 7, 18, 0.82);
+  --nav-border: rgba(0, 0, 0, 0.45);
+
   --line-color: rgba(255, 255, 255, 0.2);
 }
 
+/* ──────────────────────────────────────────────
+   Base
+────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  border-color: var(--line-color);
+}
+
+/* ──────────────────────────────────────────────
+   Typography
+────────────────────────────────────────────── */
+body {
+  font-family: var(--font-plus-jakarta), var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ──────────────────────────────────────────────
+   Gradient text
+────────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent-from) 0%, var(--accent-to) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-warm {
+  background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ──────────────────────────────────────────────
+   Glassmorphism
+────────────────────────────────────────────── */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px var(--glass-shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 4px 24px var(--glass-shadow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 1rem;
+  transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: var(--accent-mid);
+  box-shadow: 0 8px 40px rgba(99, 102, 241, 0.18);
+}
+
+/* ──────────────────────────────────────────────
+   Gradient buttons
+────────────────────────────────────────────── */
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-from) 0%, var(--accent-to) 100%);
+  color: #fff;
+  border: none;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.35);
+}
+
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--accent-to) 0%, var(--accent-from) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: scale(1.05) translateY(-1px);
+  box-shadow: 0 8px 30px rgba(99, 102, 241, 0.5);
+}
+
+.btn-primary:hover::before {
+  opacity: 1;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-primary>* {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-secondary {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  transform: scale(1.05) translateY(-1px);
+  border-color: var(--accent-mid);
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.2);
+}
+
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+/* ──────────────────────────────────────────────
+   Profile glow ring
+────────────────────────────────────────────── */
+.profile-ring {
+  padding: 3px;
+  background: linear-gradient(135deg, var(--accent-from), var(--accent-to), #ec4899);
+  border-radius: 9999px;
+  box-shadow: 0 0 28px rgba(99, 102, 241, 0.45);
+  animation: ring-pulse 3s ease-in-out infinite;
+}
+
+@keyframes ring-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(168, 85, 247, 0.6);
+  }
+}
+
+/* ──────────────────────────────────────────────
+   Section heading accent
+────────────────────────────────────────────── */
+.section-heading-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.section-heading-accent {
+  height: 4px;
+  width: 3rem;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--accent-from), var(--accent-to));
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.5);
+}
+
+/* ──────────────────────────────────────────────
+   Skill pills
+────────────────────────────────────────────── */
+.skill-pill {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(8px);
+  border-radius: 0.625rem;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.skill-pill:hover {
+  border-color: var(--accent-mid);
+  box-shadow: 0 2px 16px rgba(99, 102, 241, 0.2);
+  transform: translateY(-2px);
+}
+
+/* ──────────────────────────────────────────────
+   Scroll progress bar
+────────────────────────────────────────────── */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  z-index: 9999;
+  background: linear-gradient(90deg, var(--accent-from), var(--accent-to), #ec4899);
+  box-shadow: 0 0 8px rgba(99, 102, 241, 0.6);
+  transform-origin: left;
+  transition: width 0.1s linear;
+}
+
+/* ──────────────────────────────────────────────
+   Animated background mesh dots
+────────────────────────────────────────────── */
+.bg-dots {
+  background-image: radial-gradient(circle,
+      rgba(99, 102, 241, 0.08) 1px,
+      transparent 1px);
+  background-size: 30px 30px;
+}
+
+html.dark .bg-dots {
+  background-image: radial-gradient(circle,
+      rgba(129, 140, 248, 0.07) 1px,
+      transparent 1px);
+}
+
+/* ──────────────────────────────────────────────
+   Borders / misc utilities
+────────────────────────────────────────────── */
 .borderBlack {
   @apply border border-black/10;
+}
+
+.dark .borderBlack {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ──────────────────────────────────────────────
+   Icon badge (for social buttons)
+────────────────────────────────────────────── */
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem;
+  border-radius: 9999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(8px);
+  color: #6366f1;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.icon-btn:hover {
+  transform: scale(1.15) translateY(-2px);
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+  background: linear-gradient(135deg, var(--accent-from), var(--accent-to));
+  color: #fff;
+  border-color: transparent;
+}
+
+.icon-btn:active {
+  transform: scale(1.0);
 }

@@ -6,9 +6,12 @@ type SectionHeadingProps = {
 
 const SectionHeading = ({ children }: SectionHeadingProps) => {
   return (
-    <h2 className="text-3xl font-medium capitalize mb-8 text-center">
-      {children}
-    </h2>
+    <div className="section-heading-wrapper">
+      <h2 className="text-3xl font-bold capitalize text-center tracking-tight dark:text-white">
+        {children}
+      </h2>
+      <div className="section-heading-accent" />
+    </div>
   );
 };
 
